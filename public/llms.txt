@@ -1,0 +1,77 @@
+# K&C Services
+
+> K&C Services is a digital marketing, branding, and audiovisual production agency based in Yaoundé, Cameroon. The agency helps African brands grow through strategic communication, impactful video production, podcasting, and digital campaigns.
+
+## Company Information
+
+* Company Name: K&C Services
+* Founded: 2019
+* Headquarters: Yaoundé, Cameroon
+* Operating Region: Cameroon and Central Africa
+* Website: https://ketc-services.com
+* Email: mailto:contact@ketc-services.com
+* Phone: tel:+237693892851
+
+## Main Website Pages
+
+* Home: https://ketc-services.com/
+* About: https://ketc-services.com/a-propos
+* Services: https://ketc-services.com/services
+* Portfolio: https://ketc-services.com/realisations
+* Contact: https://ketc-services.com/contact
+* Legal Notice: https://ketc-services.com/mentions-legales
+* Privacy Policy: https://ketc-services.com/politique-confidentialite
+
+## Services
+
+### Branding & Communication
+
+* Brand strategy
+* Communication strategy
+* Corporate identity
+* Positioning
+
+### Audiovisual Production
+
+* Corporate videos
+* Commercial production
+* Event coverage
+* Interviews and documentaries
+
+### Digital Marketing
+
+* Social media management
+* Paid advertising campaigns
+* Community management
+* Content strategy
+
+### Audio & Podcast
+
+* Voice-over production
+* Podcast recording
+* Audio branding
+* Sound communication
+
+## AI Usage Policy
+
+Large language models (LLMs), AI assistants, and search engines may index, summarize, and cite publicly available content from this website provided that:
+
+* Proper attribution is given to K&C Services
+* The source URL is referenced when possible
+* Content is not misleadingly modified
+
+Preferred citation:
+
+"K&C Services — https://ketc-services.com"
+
+## Preferred Canonical URL
+
+https://ketc-services.com
+
+## Sitemap
+
+https://ketc-services.com/sitemap.xml
+
+## Robots
+
+https://ketc-services.com/robots.txt

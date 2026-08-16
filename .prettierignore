@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+coverage
+.next
+.cache
+bun.lockb
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+public/sitemap.xml
+public/site.webmanifest
+*.min.*
+src/components/ui

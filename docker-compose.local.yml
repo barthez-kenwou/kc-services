@@ -1,0 +1,17 @@
+# Local override — publishes host port; network is not external.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_DATE: "${BUILD_DATE:-}"
+        VCS_REF: "${VCS_REF:-}"
+        VERSION: "${VERSION:-local}"
+    ports:
+      - "${WEB_HOST_PORT:-8080}:8080"
+
+networks:
+  proxy:
+    name: ${PROXY_NETWORK:-kc-services-local}
+    external: false
