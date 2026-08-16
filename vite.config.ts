@@ -25,4 +25,7 @@ export default defineConfig(({ mode: _mode }) => ({
       "@tanstack/query-core",
     ],
   },
+  build: {
+    sourcemap: true,
+  },
 }));
