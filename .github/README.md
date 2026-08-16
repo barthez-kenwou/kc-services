@@ -1,37 +1,38 @@
-# Pipeline DevSecOps — K&C Services
+# CI/CD — K&C Services
 
-Colonne vertébrale OCI pour [ketc-services.com](https://ketc-services.com)  
-(même doctrine que [zenora360.com](https://zenora360.com) / kit supply-chain).
+Automation that builds, checks, and ships the [ketc-services.com](https://ketc-services.com) website.
 
-| Workflow | Rôle |
-| -------- | ---- |
-| `ci.yml` | Qualité Node (lint, typecheck, tests, build), Gitleaks, Hadolint, Sonar (si secrets) |
-| `security.yml` | Trivy fs/config (bloquant), CodeQL JS/TS, ZAP baseline (cron / manuel) |
-| `release.yml` | Build image → Trivy image → Harbor → Cosign keyless → SBOM → artifact `release-image` |
-| `deploy.yml` | Cosign verify → SSH → digest ou `docker load` → health / rollback → smoke |
+Aligned with the same supply-chain approach used for [zenora360.com](https://zenora360.com).
 
-## Identifiants
+| Workflow | Purpose |
+| -------- | ------- |
+| `ci.yml` | Quality (lint, typecheck, tests, build), Gitleaks, Hadolint, SonarQube (when secrets exist) |
+| `security.yml` | Trivy fs/config, CodeQL, ZAP (cron / manual) |
+| `release.yml` | Build image → Trivy image → Harbor → Cosign keyless → SBOM → `release-image` artifact |
+| `deploy.yml` | Cosign verify → SSH → digest or `docker load` → health / rollback → smoke |
 
-| Clé | Valeur |
-| --- | ------ |
-| `IMAGE_NAME` / conteneur | `kc-services-web` |
-| Port interne | `8080` |
+## Identifiers
+
+| Key | Value |
+| --- | ----- |
+| Image / container | `kc-services-web` |
+| Internal port | `8080` |
 | Sonar `projectKey` | `kc-services` |
-| Public | `ketc-services.com` |
-| Réseau proxy | `web-proxy` (var `PROXY_NETWORK`) |
+| Public host | `ketc-services.com` |
+| Proxy network | `web-proxy` (`PROXY_NETWORK`) |
 
-## Secrets
+## Secrets & variables
 
-**Repo :** `HARBOR_*` · optionnel `SONAR_*` · `SLACK_WEBHOOK_URL`  
+**Repository:** `HARBOR_*` · optional `SONAR_*` · `SLACK_WEBHOOK_URL`
 
-**Environment `production` :** `DEPLOY_SSH_HOST` · `DEPLOY_SSH_USER` · `DEPLOY_SSH_PORT` · `DEPLOY_SSH_KEY` · `DEPLOY_APP_DIR` · `DEPLOY_SSH_KNOWN_HOSTS`  
+**Environment `production`:** `DEPLOY_SSH_HOST` · `DEPLOY_SSH_USER` · `DEPLOY_SSH_PORT` · `DEPLOY_SSH_KEY` · `DEPLOY_APP_DIR` · `DEPLOY_SSH_KNOWN_HOSTS`
 
-**Vars environment :** `PROXY_NETWORK` · `PUBLIC_BASE_HOST=ketc-services.com`
+**Environment variables:** `PROXY_NETWORK` · `PUBLIC_BASE_HOST=ketc-services.com`
 
-Upstream reverse proxy : `kc-services-web:8080`.
+Reverse-proxy upstream: `kc-services-web:8080`.
 
-## Notes ops
+## Operational notes
 
-- Harbor Cosign project policy OFF si signatures keyless GitHub (sinon pulls 412 → artifact `release-image`).
-- Branch protection : **CI summary** + **Security summary**.
-- Ne jamais déployer `latest`.
+- Turn Harbor Cosign project policy OFF for keyless GitHub signatures (otherwise pulls may return 412 — fall back to the `release-image` artifact).
+- Branch protection should require **CI summary** and **Security summary**.
+- Never deploy the `latest` tag in production.

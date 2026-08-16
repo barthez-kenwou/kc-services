@@ -5,7 +5,7 @@ import { SITE } from "@/data/site";
 import { FOOTER_EXPERTISES } from "./footer-data";
 
 const ColumnHeading = ({ children }: { children: string }) => (
-  <p className="text-xs uppercase tracking-[0.2em] text-white/40">{children}</p>
+  <p className="text-xs uppercase tracking-[0.2em] text-white/70">{children}</p>
 );
 
 export const FooterColumns = () => (
@@ -34,17 +34,17 @@ export const FooterColumns = () => (
       <ColumnHeading>Contact</ColumnHeading>
       <ul className="mt-5 space-y-3 text-sm text-white/80">
         <li className="flex gap-3">
-          <MapPin className="mt-0.5 size-4 shrink-0 text-white/50" aria-hidden />
+          <MapPin className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden />
           {SITE.city}
         </li>
         <li className="flex gap-3">
-          <Phone className="mt-0.5 size-4 shrink-0 text-white/50" aria-hidden />
+          <Phone className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden />
           <a href={`tel:${SITE.phoneE164}`} className="transition-colors hover:text-white">
             {SITE.phoneDisplay}
           </a>
         </li>
         <li className="flex gap-3">
-          <Mail className="mt-0.5 size-4 shrink-0 text-white/50" aria-hidden />
+          <Mail className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden />
           <a href={`mailto:${SITE.email}`} className="break-all transition-colors hover:text-white">
             {SITE.email}
           </a>

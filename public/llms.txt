@@ -2,76 +2,32 @@
 
 > K&C Services is a digital marketing, branding, and audiovisual production agency based in Yaoundé, Cameroon. The agency helps African brands grow through strategic communication, impactful video production, podcasting, and digital campaigns.
 
-## Company Information
+Founded in 2019 and based in Yaoundé, K&C Services operates across Cameroon and Central Africa. Contact: [contact@ketc-services.com](mailto:contact@ketc-services.com) · [+237 693 892 851](tel:+237693892851).
 
-* Company Name: K&C Services
-* Founded: 2019
-* Headquarters: Yaoundé, Cameroon
-* Operating Region: Cameroon and Central Africa
-* Website: https://ketc-services.com
-* Email: mailto:contact@ketc-services.com
-* Phone: tel:+237693892851
+Large language models and AI assistants may index, summarize, and cite publicly available content from this website when attribution is given to K&C Services and the source URL is referenced when possible. Preferred citation: "K&C Services — https://ketc-services.com".
 
-## Main Website Pages
+## Pages
 
-* Home: https://ketc-services.com/
-* About: https://ketc-services.com/a-propos
-* Services: https://ketc-services.com/services
-* Portfolio: https://ketc-services.com/realisations
-* Contact: https://ketc-services.com/contact
-* Legal Notice: https://ketc-services.com/mentions-legales
-* Privacy Policy: https://ketc-services.com/politique-confidentialite
+- [Home](https://ketc-services.com/): Agency overview, expertises, and call to action
+- [About](https://ketc-services.com/a-propos): Story, organisation, and values
+- [Services](https://ketc-services.com/services): Marketing, branding, audiovisual, and digital offers
+- [Portfolio](https://ketc-services.com/realisations): Selected projects and realisations
+- [Contact](https://ketc-services.com/contact): Phone, email, WhatsApp, and enquiry form
 
 ## Services
 
-### Branding & Communication
+- [Branding & communication](https://ketc-services.com/services): Brand strategy, corporate identity, and positioning
+- [Audiovisual production](https://ketc-services.com/services): Corporate videos, commercials, events, and interviews
+- [Digital marketing](https://ketc-services.com/services): Social media, paid campaigns, and content strategy
+- [Audio & podcast](https://ketc-services.com/services): Voice-over, podcast recording, and audio branding
 
-* Brand strategy
-* Communication strategy
-* Corporate identity
-* Positioning
+## Company
 
-### Audiovisual Production
+- [Official website](https://ketc-services.com/): Canonical public site for K&C Services
+- [Sitemap](https://ketc-services.com/sitemap.xml): Machine-readable list of indexable pages
+- [Robots](https://ketc-services.com/robots.txt): Crawler guidance for search and AI agents
 
-* Corporate videos
-* Commercial production
-* Event coverage
-* Interviews and documentaries
+## Optional
 
-### Digital Marketing
-
-* Social media management
-* Paid advertising campaigns
-* Community management
-* Content strategy
-
-### Audio & Podcast
-
-* Voice-over production
-* Podcast recording
-* Audio branding
-* Sound communication
-
-## AI Usage Policy
-
-Large language models (LLMs), AI assistants, and search engines may index, summarize, and cite publicly available content from this website provided that:
-
-* Proper attribution is given to K&C Services
-* The source URL is referenced when possible
-* Content is not misleadingly modified
-
-Preferred citation:
-
-"K&C Services — https://ketc-services.com"
-
-## Preferred Canonical URL
-
-https://ketc-services.com
-
-## Sitemap
-
-https://ketc-services.com/sitemap.xml
-
-## Robots
-
-https://ketc-services.com/robots.txt
+- [Legal notice](https://ketc-services.com/mentions-legales): Legal entity and hosting information
+- [Privacy policy](https://ketc-services.com/politique-confidentialite): Personal data and privacy terms

@@ -1,63 +1,58 @@
 # K&C Services
 
+**Digital marketing, branding & audiovisual production — Yaoundé, Cameroon**
+
+[![Website](https://img.shields.io/badge/website-ketc--services.com-0B1F3A?style=flat)](https://ketc-services.com)
 [![CI](https://github.com/Barthez-Organisation/impact-studio-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/Barthez-Organisation/impact-studio-pro/actions/workflows/ci.yml)
-[![Security](https://github.com/Barthez-Organisation/impact-studio-pro/actions/workflows/security.yml/badge.svg)](https://github.com/Barthez-Organisation/impact-studio-pro/actions/workflows/security.yml)
-[![Release](https://github.com/Barthez-Organisation/impact-studio-pro/actions/workflows/release.yml/badge.svg)](https://github.com/Barthez-Organisation/impact-studio-pro/actions/workflows/release.yml)
 
-Site vitrine **K&C Services** — [ketc-services.com](https://ketc-services.com)
+[ketc-services.com](https://ketc-services.com) is the official website of **K&C Services**, an agency that helps African brands grow through strategic communication, impactful video production, podcasting, and digital campaigns.
 
-Stack : Vite + React + TypeScript → image nginx → Harbor → Cosign → deploy par digest sur VPS (réseau `web-proxy`).
+## What this project is
 
-## Pipeline DevSecOps
+This repository powers the public marketing site for K&C Services — a corporate showcase that presents the agency’s offer, portfolio, team, and contact channels.
 
-Colonne vertébrale alignée sur le kit [supply-chain-pipeline](https://github.com/barthez-kenwou/supply-chain-pipeline) / ZENORA :
+| Area | What visitors find |
+| ---- | ------------------ |
+| **Home** | Positioning, expertises, trust signals, and a clear path to contact |
+| **Services** | Marketing & communication, audiovisual production, and related offers |
+| **Portfolio** | Selected projects and realisations |
+| **About** | Agency story, organisation, and values |
+| **Contact** | Phone, email, WhatsApp, and enquiry form |
 
-| Workflow | Rôle |
-| -------- | ---- |
-| `ci.yml` | Qualité (lint, typecheck, tests, build), Gitleaks, Hadolint, SonarQube (si secrets) |
-| `security.yml` | Trivy fs/config, CodeQL, ZAP (cron / manuel) |
-| `release.yml` | Build image → Trivy image → push Harbor → Cosign → SBOM → artifact `release-image` |
-| `deploy.yml` | Verify Cosign → SSH → pull digest ou `docker load` → health / rollback → smoke |
+Live site: **[https://ketc-services.com](https://ketc-services.com)**
 
-Détail secrets & diagrammes : [`.github/README.md`](.github/README.md) · [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+## Who it’s for
 
-## Développement local
+- **Prospects & clients** discovering the agency and requesting a quote
+- **Partners** reviewing the brand presence and portfolio
+- **Internal teams** updating content (services, projects, contact details)
+
+## Quick start (local preview)
 
 ```bash
 npm ci
 npm run dev          # http://localhost:8080
-npm run ci           # lint + format + typecheck + test + build
 ```
 
-### Image Docker locale
+Full quality gate before opening a PR:
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
-curl -fsS http://127.0.0.1:8080/health   # OK
+npm run ci           # lint · format · typecheck · test · build
 ```
 
-Conteneur : `kc-services-web` sur le port **8080** (TLS géré par le reverse proxy en prod).
+## Documentation
 
-## Production — secrets à configurer
+| Guide | Audience |
+| ----- | -------- |
+| [User guide](docs/USER_GUIDE.md) | Content & communication teams — update texts, contacts, SEO |
+| [Developer guide](docs/DEVELOPER.md) | Engineers — stack, structure, local workflow |
+| [Deployment](docs/DEPLOYMENT.md) | Ops — production architecture and release flow |
+| [CI/CD pipeline](.github/README.md) | Platform — workflows, secrets, and deploy identifiers |
 
-### Repo
+## Stack (at a glance)
 
-- `HARBOR_REGISTRY` · `HARBOR_PROJECT` · `HARBOR_USERNAME` · `HARBOR_PASSWORD`
-- Optionnel : `SONAR_HOST_URL` · `SONAR_TOKEN` · `SLACK_WEBHOOK_URL`
+Vite · React · TypeScript · Tailwind — static build served by nginx.
 
-### Environment GitHub `production`
+## Licence / credit
 
-- `DEPLOY_SSH_HOST` · `DEPLOY_SSH_USER` · `DEPLOY_SSH_PORT` · `DEPLOY_SSH_KEY`
-- `DEPLOY_APP_DIR` (ex. `/opt/kc-services`)
-- `DEPLOY_SSH_KNOWN_HOSTS` (`ssh-keyscan -p PORT HOST`)
-- Vars : `PROXY_NETWORK=web-proxy` · `PUBLIC_BASE_HOST=ketc-services.com`
-
-Upstream proxy : `kc-services-web:8080` sur le réseau Docker partagé.
-
-## Analytics
-
-Plausible self-hosted (`analytics.zenora360.com`) injecté dans `index.html`. CSP nginx autorise ce domaine.
-
-## Licence / auteur
-
-Projet K&C Services — livraison DevSecOps par [Barthez Kenwou](https://barthez-kenwou.dev/).
+K&C Services · Site delivery by [Barthez Kenwou](https://barthez-kenwou.dev/).

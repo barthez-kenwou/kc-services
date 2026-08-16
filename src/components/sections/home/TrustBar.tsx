@@ -6,7 +6,7 @@ export const TrustBar = () => (
       <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
         Ils nous font confiance
       </p>
-      <div className="flex flex-wrap items-center gap-x-12 gap-y-3 text-sm font-medium text-foreground/40">
+      <div className="flex flex-wrap items-center gap-x-12 gap-y-3 text-sm font-medium text-foreground/80">
         {TRUST_LOGOS.map((n) => (
           <span key={n} className="font-display tracking-tight">
             {n}

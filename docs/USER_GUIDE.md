@@ -1,22 +1,22 @@
-# Guide utilisateur — Mettre à jour le site K&C Services
+# User guide — Updating the K&C Services website
 
-> Document destiné aux **personnes non développeuses** (équipe communication, direction). Pour chaque modification listée ici, un développeur peut appliquer le changement en quelques minutes.
+Guide for **non-developers** (communications, marketing, leadership). For each change below, a developer can apply the update in a few minutes.
 
-## 1. Changer un numéro de téléphone, un email ou une adresse
+## 1. Change a phone number, email, or address
 
-**Fichier :** `src/data/site.ts`
+**File:** `src/data/site.ts`
 
-Tout est centralisé dans un seul fichier. Une seule modification met à jour :
+All contact details live in one place. Editing this file updates:
 
-- Le footer
-- La page Contact
-- Les liens WhatsApp
-- Les mentions légales
-- Les données structurées (SEO, Google)
+- The footer
+- The Contact page
+- WhatsApp links
+- Legal notices
+- Structured data (SEO / Google)
 
-## 2. Modifier les réseaux sociaux
+## 2. Update social networks
 
-**Fichier :** `src/data/site.ts` → bloc `socials`
+**File:** `src/data/site.ts` → `socials` block
 
 ```ts
 socials: {
@@ -27,71 +27,71 @@ socials: {
 }
 ```
 
-## 3. Mettre à jour l'organigramme (équipe)
+## 3. Update the organisation chart (team)
 
-**Fichier :** `src/data/about.ts`
+**File:** `src/data/about.ts`
 
-- `ORG_DIRECTOR` : nom + rôle du dirigeant.
-- `ORG_POLES` : liste des pôles, chacun avec un `lead` (responsable) et des `members` (équipe).
+- `ORG_DIRECTOR` — director name and role
+- `ORG_POLES` — business units, each with a `lead` and `members`
 
-Format d'un membre : `{ name: "Prénom Nom", role: "Fonction" }`.
+Member format: `{ name: "First Last", role: "Title" }`.
 
-> ✅ Les noms doivent suivre la **capitalisation classique** (« Tchio Djoumessi Arnold Landry ») et non TOUT EN MAJUSCULES.
+Use standard capitalisation (e.g. “Tchio Djoumessi Arnold Landry”), not ALL CAPS.
 
-## 4. Ajouter ou modifier un service
+## 4. Add or edit a service
 
-**Fichier :** `src/data/services.ts`
+**File:** `src/data/services.ts`
 
-Chaque service contient titre, description, icône, et éventuellement des sous-prestations.
+Each service includes a title, description, icon, and optional sub-offers.
 
-## 5. Ajouter une réalisation / un projet
+## 5. Add a project / realisation
 
-**Fichier :** `src/data/projects.ts`
+**File:** `src/data/projects.ts`
 
-Pour les images de couverture (placeholders vidéo), les placer dans `src/assets/real/` puis les importer dans `projects.ts`.
+Place cover images in `src/assets/real/`, then import them in `projects.ts`.
 
-## 6. Modifier les mentions légales / politique de confidentialité
+## 6. Legal notice & privacy policy
 
-**Fichiers :**
+**Files:**
 
 - `src/pages/MentionsLegales.tsx`
 - `src/pages/Confidentialite.tsx`
 
-Les valeurs juridiques (RCCM, NIU, capital, hébergeur) sont dans `src/data/site.ts` → `legal`.
+Legal entity fields (RCCM, NIU, capital, host) are in `src/data/site.ts` → `legal`.
 
-## 7. Optimiser le référencement (SEO)
+## 7. SEO
 
-### Tags globaux (titre du site, description, image de partage)
+### Global tags (site title, description, share image)
 
-**Fichier :** `index.html`
+**File:** `index.html`
 
-### Tags par page
+### Per-page tags
 
-Chaque page utilise le composant `<Seo title="…" description="…" path="/…" />`. Modifier le titre ou la description d'une page = éditer cette balise dans le fichier de la page concernée (`src/pages/*.tsx`).
+Each page uses `<Seo title="…" description="…" path="/…" />`. Edit that component in the relevant page under `src/pages/*.tsx`.
 
-### Sitemap (liste des pages indexées par Google)
+### Sitemap
 
-**Fichier :** `public/sitemap.xml`
+**File:** `public/sitemap.xml`
 
-## 8. Accessibilité IA / LLM
+## 8. AI / LLM discoverability
 
-Le fichier `public/llms.txt` est un résumé du site destiné aux assistants IA (ChatGPT, Claude, Perplexity…). Le maintenir à jour si l'offre change.
+`public/llms.txt` is a curated summary of the site for AI assistants (ChatGPT, Claude, Perplexity, and similar tools). Keep it aligned when the offer or key pages change.
 
-Le fichier `public/robots.txt` autorise les crawlers IA — ne pas le modifier sans raison.
+`public/robots.txt` allows AI crawlers — do not change it without a clear reason.
 
-## 9. Demander un changement
+## 9. Request a change not listed here
 
-Pour toute modification non listée ici (nouvelle section, refonte visuelle, nouvelle page…), créer un ticket à l'équipe technique en précisant :
+Open a ticket for the technical team with:
 
-- L'objectif (ex. « ajouter une section témoignages clients »).
-- Le contenu (textes, images).
-- La page concernée.
+- Goal (e.g. “add a client testimonials section”)
+- Content (copy, images)
+- Target page
 
-## 10. Mise en ligne
+## 10. Going live
 
-Chaque modification poussée sur la branche `main` est :
+Changes pushed to `main` are:
 
-1. Vérifiée automatiquement (tests, build).
-2. Déployée automatiquement sur le serveur de production.
+1. Checked automatically (tests, build)
+2. Deployed automatically to production
 
-Délai moyen : **5 à 10 minutes** après le push.
+Typical delay: **5–10 minutes** after the push.
