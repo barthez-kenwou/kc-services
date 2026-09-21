@@ -17,7 +17,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine AS production
+FROM nginx:1.29-alpine AS production
 
 ARG BUILD_DATE
 ARG VCS_REF
