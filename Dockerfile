@@ -1,6 +1,6 @@
 # K&C Services — Vite SPA → nginx :8080 (Harbor / Cosign / digest deploy)
 
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
